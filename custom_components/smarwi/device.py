@@ -326,7 +326,12 @@ class SmarwiDevice:
     async def _async_update_device_registry(self) -> None:
         dev_registry = dr.async_get(self._hass)
 
-        if dev := dev_registry.async_get_device(identifiers={(DOMAIN, self.id)}):
+        for dev in dr.async_entries_for_config_entry(
+            dev_registry, self._config_entry.entry_id
+        ):
+            if (DOMAIN, self.id) not in dev.identifiers:
+                continue
+
             LOGGER.debug(f"Updating SMARWI {self.id} in device registry")
             dev_registry.async_update_device(
                 dev.id,
@@ -335,6 +340,7 @@ class SmarwiDevice:
                 sw_version=self.fw_version,
                 serial_number=self.id,
             )  # pyright:ignore[reportUnusedCallResult]
+            break
 
 
 class FinetuneSettings:
