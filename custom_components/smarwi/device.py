@@ -326,7 +326,15 @@ class SmarwiDevice:
     async def _async_update_device_registry(self) -> None:
         dev_registry = dr.async_get(self._hass)
 
-        if dev := dev_registry.async_get_device(identifiers={(DOMAIN, self.id)}):
+        # TODO: Replace with async_get_device_by_identifier() once we drop
+        # support for Home Assistant < 2026.8.
+        devices = dr.async_entries_for_config_entry(
+            dev_registry, self._config_entry.entry_id
+        )
+
+        if dev := next(
+            (d for d in devices if (DOMAIN, self.id) in d.identifiers), None
+        ):
             LOGGER.debug(f"Updating SMARWI {self.id} in device registry")
             dev_registry.async_update_device(
                 dev.id,

@@ -3,11 +3,7 @@
 from typing import Any  # pyright:ignore[reportAny]
 from typing_extensions import override
 
-from homeassistant.config_entries import (
-    ConfigFlow,
-    CONN_CLASS_LOCAL_PUSH,
-    ConfigFlowResult,
-)
+from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.helpers.selector import (
     TextSelector,
     TextSelectorConfig,
@@ -30,7 +26,6 @@ class SmarwiConfigFlow(ConfigFlow, domain=DOMAIN):
     """Config flow for SMARWI integration."""
 
     VERSION = 1
-    CONNECTION_CLASS = CONN_CLASS_LOCAL_PUSH
 
     @override
     async def async_step_user(
